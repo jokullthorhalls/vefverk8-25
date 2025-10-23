@@ -1,0 +1,94 @@
+:root {
+  --bg: #0f172a;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --accent: #22b8cf;
+  --danger: #ef4444;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background:
+    radial-gradient(60rem 60rem at 90% 10%, #1e293b 0, transparent 30%),
+    radial-gradient(40rem 40rem at 10% 100%, #0b1020 0, transparent 40%),
+    var(--bg);
+}
+
+main {
+  max-width: 720px;
+  margin: clamp(16px, 4vw, 48px) auto;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 32px);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.15),
+    0 2px 8px rgba(0,0,0,.06);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: clamp(26px, 3.2vw, 34px);
+}
+p { margin: 0 0 20px; color: var(--muted); }
+
+.todo-list { display: grid; gap: 16px; }
+.form { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+.input-group { display: grid; gap: 6px; }
+label { font-weight: 600; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+}
+input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,184,207,.2); }
+
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.destructive { background: var(--danger); }
+.buttons { display: flex; gap: 10px; }
+
+ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+ul.list.hidden { display: none; }
+.empty { display: none; color: var(--muted); }
+.empty.show { display: block; }
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+li label { display: inline-flex; align-items: center; gap: 8px; }
+li .item { word-break: break-word; }
+
+li.finished .item { text-decoration: line-through; color: var(--muted); }
+
+li button {
+  background: #f3f4f6;
+  color: #111827;
+  padding: 6px 8px;
+}
+li button:hover { background: #e5e7eb; }
